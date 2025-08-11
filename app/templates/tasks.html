@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Календар робіт</h2>
+<a href="{{ url_for('main.add_task') }}" class="btn btn-primary mb-3">Додати завдання</a>
+<table class="table">
+<thead><tr><th>Дата</th><th>Завдання</th><th>Вулик</th><th>Статус</th><th>Дії</th></tr></thead>
+<tbody>
+{% for t in tasks %}
+<tr>
+  <td>{{ t.date }}</td>
+  <td>{{ t.title }}</td>
+  <td>{{ t.hive.name if t.hive else 'Усі' }}</td>
+  <td>{% if t.completed %}Виконано{% else %}Активне{% endif %}</td>
+  <td>
+    <form action="{{ url_for('main.complete_task', task_id=t.id) }}" method="post" style="display:inline-block;">
+      <button class="btn btn-sm btn-success">{% if t.completed %}Скасувати{% else %}Виконати{% endif %}</button>
+    </form>
+    <form action="{{ url_for('main.delete_task', task_id=t.id) }}" method="post" style="display:inline-block;" onsubmit="return confirm('Видалити?');">
+      <button class="btn btn-sm btn-danger">Видалити</button>
+    </form>
+  </td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}

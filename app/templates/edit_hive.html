@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Редагувати вулик #{{ hive.id }}</h2>
+<form method="post">
+    <div class="mb-3">
+        <label>Назва</label>
+        <input name="name" class="form-control" required value="{{ hive.name }}">
+    </div>
+    <div class="mb-3">
+        <label>Порода</label>
+        <input name="breed" class="form-control" value="{{ hive.breed }}">
+    </div>
+    <div class="mb-3">
+        <label>Рік додавання</label>
+        <input name="year_added" class="form-control" value="{{ hive.year_added }}">
+    </div>
+    <div class="mb-3">
+        <label>Матка</label>
+        <input name="queen" class="form-control" value="{{ hive.queen }}">
+    </div>
+    <div class="mb-3">
+        <label>Статус</label>
+        <input name="status" class="form-control" value="{{ hive.status }}">
+    </div>
+    <div class="mb-3">
+        <label>Розташування</label>
+        <input name="location" class="form-control" value="{{ hive.location }}">
+    </div>
+    <div class="mb-3">
+    <label>Сила сім’ї</label>
+    <select name="strength" class="form-select" required>
+        <option value="слабка" {% if hive.strength == 'слабка' %}selected{% endif %}>Слабка</option>
+        <option value="середня" {% if hive.strength == 'середня' %}selected{% endif %}>Середня</option>
+        <option value="сильна" {% if hive.strength == 'сильна' %}selected{% endif %}>Сильна</option>
+    </select>
+</div>
+
+    <div class="mb-3">
+        <label>Нотатки</label>
+        <textarea name="notes" class="form-control">{{ hive.notes }}</textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Зберегти</button>
+    <a href="{{ url_for('main.hives') }}" class="btn btn-secondary">Скасувати</a>
+</form>
+{% endblock %}

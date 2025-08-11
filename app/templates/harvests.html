@@ -1,0 +1,24 @@
+<table border="1" cellpadding="5" cellspacing="0">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Вулика</th>
+            <th>Дата</th>
+            <th>Кількість (кг)</th>
+            <th>Тип меду</th>
+            <th>Примітки</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in data %}
+        <tr>
+            <td>{{ row.id }}</td>
+            <td>{{ row.hive.name if row.hive else '–' }}</td>
+            <td>{{ row.date.strftime('%Y-%m-%d') if row.date else '–' }}</td>
+            <td>{{ row.kg }}</td>
+            <td>{{ row.honey_type or '–' }}</td>
+            <td>{{ row.notes or '' }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Додати завдання</h2>
+<form method="post">
+  <div class="mb-3"><label>Дата</label><input type="date" name="date" class="form-control" required></div>
+  <div class="mb-3"><label>Заголовок</label><input name="title" class="form-control" required></div>
+  <div class="mb-3"><label>Опис</label><textarea name="description" class="form-control"></textarea></div>
+  <div class="mb-3">
+    <label>Вулик (опціонально)</label>
+    <select name="hive_id" class="form-select">
+      <option value="">Усі / не прив'язувати</option>
+      {% for hive in hives %}
+      <option value="{{ hive.id }}">{{ hive.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="form-check mb-3">
+    <input type="checkbox" name="recurring" class="form-check-input" id="rec">
+    <label class="form-check-label" for="rec">Повторюється</label>
+  </div>
+  <button class="btn btn-success">Додати</button>
+</form>
+{% endblock %}

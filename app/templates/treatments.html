@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Лікування / Обробки</h2>
+<a href="{{ url_for('main.add_treatment') }}" class="btn btn-primary mb-3">Додати обробку</a>
+<table class="table">
+<thead><tr><th>Дата</th><th>Вулик</th><th>Тип</th><th>Препарат</th><th>Примітки</th></tr></thead>
+<tbody>
+{% for t in treatments %}
+<tr>
+  <td>{{ t.date }}</td>
+  <td>{{ t.hive.name }}</td>
+  <td>{{ t.treatment_type }}</td>
+  <td>{{ t.medicine }}</td>
+  <td>{{ t.notes }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}

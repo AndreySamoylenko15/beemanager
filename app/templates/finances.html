@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Фінанси</h2>
+<form method="post" class="mb-3">
+    <input type="date" name="date" required>
+    <select name="kind">
+        <option value="income">Дохід</option>
+        <option value="expense">Витрата</option>
+    </select>
+    <input name="category" placeholder="Категорія" required>
+    <input name="amount" type="number" step="0.01" placeholder="Сума" required>
+    <input name="description" placeholder="Опис">
+    <button type="submit" class="btn btn-success">Додати</button>
+</form>
+<table class="table">
+<tr><th>Дата</th><th>Тип</th><th>Категорія</th><th>Сума</th><th>Опис</th></tr>
+{% for f in finances %}
+<tr>
+<td>{{ f.date }}</td>
+<td>{{ f.kind }}</td>
+<td>{{ f.category }}</td>
+<td>{{ f.amount }}</td>
+<td>{{ f.description }}</td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

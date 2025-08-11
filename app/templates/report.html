@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Звіт</title>
+</head>
+<body>
+    <h1>Звіт по вуликах</h1>
+
+    <p><a href="{{ url_for('main.export_csv') }}">Завантажити CSV</a></p>
+    <p><a href="{{ url_for('main.add_harvest') }}">Додати збір меду</a></p>
+
+    <form method="get" action="{{ url_for('main.report') }}">
+        <label for="start_date">Дата від:</label>
+        <input type="date" id="start_date" name="start_date" value="{{ request.args.get('start_date', '') }}">
+
+        <label for="end_date">Дата до:</label>
+        <input type="date" id="end_date" name="end_date" value="{{ request.args.get('end_date', '') }}">
+
+        <label for="hive_id">Вулика:</label>
+        <select id="hive_id" name="hive_id">
+            <option value="">Всі</option>
+            {% for hive in hives %}
+            <option value="{{ hive.id }}" {% if request.args.get('hive_id') == hive.id|string %}selected{% endif %}>
+                {{ hive.name }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Фільтрувати</button>
+    </form>
+
+    <p><strong>Загальний мед (кг):</strong> {{ total_honey }}</p>
+    <p><strong>Середній урожай (кг):</strong> {{ average_honey|round(2) }}</p>
+
+    <table border="1" cellpadding="5" cellspacing="0">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Назва вулика</th>
+                <th>Мед (кг)</th>
+                <th>Продаж (грн)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in data %}
+            <tr>
+                <td>{{ row.id }}</td>
+                <td>{{ row.name }}</td>
+                <td>{{ row.мед_кг }}</td>
+                <td>{{ row.продаж_грн }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4">Дані відсутні</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

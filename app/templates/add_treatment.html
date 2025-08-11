@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Додати обробку</h2>
+<form method="post">
+  <div class="mb-3">
+    <label>Вулик</label>
+    <select name="hive_id" class="form-select" required>
+      {% for hive in hives %}
+      <option value="{{ hive.id }}">{{ hive.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="mb-3"><label>Дата</label><input type="date" name="date" class="form-control" required></div>
+  <div class="mb-3"><label>Тип обробки</label><input name="treatment_type" class="form-control"></div>
+  <div class="mb-3"><label>Препарат</label><input name="medicine" class="form-control"></div>
+  <div class="mb-3"><label>Примітки</label><textarea name="notes" class="form-control"></textarea></div>
+  <button class="btn btn-success">Додати</button>
+</form>
+{% endblock %}
